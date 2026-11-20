@@ -9,7 +9,7 @@ public class Ball : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        StartCoroutine(resetBall());
+        StartCoroutine(ResetBall());
     }
 
     // Update is called once per frame
@@ -18,11 +18,12 @@ public class Ball : MonoBehaviour
         
     }
 
-    IEnumerator resetBall()
+    IEnumerator ResetBall()
     {
-        yield return new WaitForSeconds(1f);
-
         transform.position = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
+
+        yield return new WaitForSeconds(1f);
 
         // Gets a value from 0-1
         bool isRight = UnityEngine.Random.value >= 0.5f;
@@ -40,20 +41,27 @@ public class Ball : MonoBehaviour
         {
             rb.linearVelocityY += collision.rigidbody.linearVelocityY * 0.5f;
         }
+
+        
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("ScoreZoneLeft"))
         {
-            GameManager.Instance.rightHasScored();
-            StartCoroutine(resetBall());
+            GameManager.Instance.RightHasScored();
+            StartCoroutine(ResetBall());
         }
 
         if (collision.gameObject.CompareTag("ScoreZoneRight"))
         {
-            GameManager.Instance.leftHasScored();
-            StartCoroutine(resetBall());
+            GameManager.Instance.LeftHasScored();
+            StartCoroutine(ResetBall());
+        }
+
+        if (collision.gameObject.CompareTag("Laser"))
+        {
+            rb.linearVelocityX += collision.attachedRigidbody.linearVelocityX;
         }
     }
 }

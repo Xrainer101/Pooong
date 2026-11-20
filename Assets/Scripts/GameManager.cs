@@ -7,9 +7,13 @@ public class GameManager : MonoBehaviour
 
     public int leftScore = 0;
     public int rightScore = 0;
+    public int winScore = 5;
+
+    public GameObject winTextObject;
 
     public TMP_Text leftScoreText;
     public TMP_Text rightScoreText;
+    public TMP_Text winText;
 
     private void Awake()
     {
@@ -25,6 +29,8 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        winTextObject.SetActive(false);
+        Time.timeScale = 1f;
         leftScore = 0;
         rightScore = 0;
         leftScoreText.text = leftScore.ToString();
@@ -37,15 +43,37 @@ public class GameManager : MonoBehaviour
         
     }
 
-    public void leftHasScored()
+    public void LeftHasScored()
     {
         leftScore++;
         leftScoreText.text = leftScore.ToString();
+        if(leftScore >= winScore && leftScore > rightScore + 1)
+        {
+            Win();
+        }
     }
 
-    public void rightHasScored()
+    public void RightHasScored()
     {
         rightScore++;
         rightScoreText.text = rightScore.ToString();
+        if (rightScore >= winScore && rightScore > leftScore + 1)
+        {
+            Win();
+        }
+    }
+
+    private void Win()
+    {
+        if(leftScore > rightScore)
+        {
+            winText.text = "Left side wins!";
+        } else
+        {
+            winText.text = "Right side wins!";
+        }
+
+        winTextObject.SetActive(true);
+        Time.timeScale = 0f;
     }
 }

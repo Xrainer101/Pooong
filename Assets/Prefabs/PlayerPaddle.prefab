@@ -182,6 +182,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   rb: {fileID: 7887237503648651624}
   moveSpeed: 7.5
+  laserPrefab: {fileID: 7721239107977939515, guid: fc9ea700ef96bd34d888fe4d67b0c3d3, type: 3}
 --- !u!114 &7103671244541463807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -224,7 +225,19 @@ MonoBehaviour:
     m_ActionId: 8e4f3fa5-a698-4685-b941-4e71477a7435
     m_ActionName: 'PaddleControls/Up[/Keyboard/s,/Keyboard/w]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4506574240775939024}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: Special
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 5203e4b9-816d-460f-bad3-e1102ff8dca8
     m_ActionName: 'PaddleControls/Special[/Keyboard/d]'
   - m_PersistentCalls:
@@ -244,7 +257,19 @@ MonoBehaviour:
     m_ActionId: fdedc0a4-deb4-4bf5-a3e3-6e5dfc86e7d7
     m_ActionName: 'Player2Controls/Move[/Keyboard/downArrow,/Keyboard/upArrow]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4506574240775939024}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: Special
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 5af81666-b14f-4cf6-a636-d1bda0a6f737
     m_ActionName: 'Player2Controls/Special[/Keyboard/rightArrow]'
   m_NeverAutoSwitchControlSchemes: 0
