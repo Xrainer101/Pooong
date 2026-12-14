@@ -1666,6 +1666,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerPaddle2
       objectReference: {fileID: 0}
+    - target: {fileID: 4506574240775939024, guid: 32cb9320bc210c54799864a6f6d02df0, type: 3}
+      propertyPath: lowerBound
+      value: 
+      objectReference: {fileID: 260127363}
+    - target: {fileID: 4506574240775939024, guid: 32cb9320bc210c54799864a6f6d02df0, type: 3}
+      propertyPath: upperBound
+      value: 
+      objectReference: {fileID: 445852010}
     - target: {fileID: 7103671244541463807, guid: 32cb9320bc210c54799864a6f6d02df0, type: 3}
       propertyPath: m_DefaultActionMap
       value: 395ed8c7-9ff3-4e7f-bd9c-1e1d4e0079f9
@@ -1831,6 +1839,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerPaddle
       objectReference: {fileID: 0}
+    - target: {fileID: 4506574240775939024, guid: 32cb9320bc210c54799864a6f6d02df0, type: 3}
+      propertyPath: lowerBound
+      value: 
+      objectReference: {fileID: 260127363}
+    - target: {fileID: 4506574240775939024, guid: 32cb9320bc210c54799864a6f6d02df0, type: 3}
+      propertyPath: upperBound
+      value: 
+      objectReference: {fileID: 445852010}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
