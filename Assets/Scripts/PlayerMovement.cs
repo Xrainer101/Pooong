@@ -14,8 +14,10 @@ public class PlayerMovement : MonoBehaviour
 
     float verticalMovement;
 
-    float laserOffset = 0.75f;
+    float laserOffset = 2.5f;
     public GameObject laserPrefab;
+    public Transform topLaserSpawn;
+    public Transform bottomLaserSpawn;
 
     public Transform upperBound;
     public Transform lowerBound;
@@ -24,6 +26,16 @@ public class PlayerMovement : MonoBehaviour
     void Start()
     {
         fireTime = fireRate;
+        if (transform.position.x <= 0)
+        {
+            topLaserSpawn.localPosition = new Vector2(laserOffset, topLaserSpawn.position.y);
+            bottomLaserSpawn.localPosition = new Vector2(laserOffset, bottomLaserSpawn.position.y);
+        }
+        else
+        {
+            topLaserSpawn.localPosition = new Vector2(-laserOffset, topLaserSpawn.position.y);
+            bottomLaserSpawn.localPosition = new Vector2(-laserOffset, bottomLaserSpawn.position.y);
+        }
     }
 
     // Update is called once per frame
@@ -52,15 +64,9 @@ public class PlayerMovement : MonoBehaviour
         if (context.performed && fireTime <= 0)
         {
             fireTime = 0.5f;
-            if(transform.position.x <= 0)
-            {
-                laserOffset = 0.75f;
-            } else
-            {
-                laserOffset = -0.75f;
-            }
 
-            Instantiate(laserPrefab, new Vector2(transform.position.x + laserOffset, transform.position.y), Quaternion.identity);
+            Instantiate(laserPrefab, topLaserSpawn.position, Quaternion.identity);
+            Instantiate(laserPrefab, bottomLaserSpawn.position, Quaternion.identity);
         }
     }
 
