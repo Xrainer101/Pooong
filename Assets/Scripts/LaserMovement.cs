@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class LaserMovement : MonoBehaviour
 {
-    public float laserSpeed = 5f;
+    public float laserSpeed = 1f;
 
     public int laserDirection = 1;
 

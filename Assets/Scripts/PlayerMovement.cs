@@ -9,7 +9,7 @@ public class PlayerMovement : MonoBehaviour
     public Rigidbody2D rb;
     public float moveSpeed = 5f;
     
-    public float fireRate = 0.1f;
+    public float fireRate = 0.05f;
     public float fireTime;
 
     float verticalMovement;
@@ -18,6 +18,12 @@ public class PlayerMovement : MonoBehaviour
     public GameObject laserPrefab;
     public Transform topLaserSpawn;
     public Transform bottomLaserSpawn;
+
+    bool chargingLaser;
+    public GameObject hyperBeamPrefab;
+    GameObject currentBeam;
+    Hyperbeam currentBeamScript;
+    [SerializeField] private float chargeTime = 2f;
 
     public Transform upperBound;
     public Transform lowerBound;
@@ -52,6 +58,17 @@ public class PlayerMovement : MonoBehaviour
         {
             fireTime -= Time.deltaTime;
         }
+
+        if (chargingLaser)
+        {
+            currentBeam.transform.position = new Vector2(currentBeam.transform.position.x, transform.position.y);
+            chargeTime -= Time.deltaTime;
+            if (chargeTime <= 0)
+            {
+                currentBeam.transform.localScale = new Vector2(0.75f, 0.75f);
+            }
+
+        }
     }
 
     public void Move(InputAction.CallbackContext context)
@@ -61,12 +78,42 @@ public class PlayerMovement : MonoBehaviour
 
     public void Special(InputAction.CallbackContext context)
     {
-        if (context.performed && fireTime <= 0)
+        if (context.started && fireTime <= 0)
         {
             fireTime = 0.5f;
 
             Instantiate(laserPrefab, topLaserSpawn.position, Quaternion.identity);
             Instantiate(laserPrefab, bottomLaserSpawn.position, Quaternion.identity);
+        }
+
+        if (context.performed)
+        {
+            if (!chargingLaser)
+            {
+                chargingLaser = true;
+                moveSpeed *= 0.5f;
+                currentBeam = Instantiate(hyperBeamPrefab, new Vector2(topLaserSpawn.position.x, transform.position.y), Quaternion.identity);
+                currentBeamScript = currentBeam.GetComponent<Hyperbeam>();
+            }
+        }
+
+        if (context.canceled)
+        {
+            if (chargingLaser)
+            {
+                if (chargeTime > 0)
+                {
+                    Debug.Log("Cancel charge");
+                    Destroy(currentBeam);
+                } else
+                {
+                    Debug.Log("Firing");
+                    currentBeamScript.Fire();
+                }
+                moveSpeed *= 2f;
+            }
+            chargingLaser = false;
+            chargeTime = 2f;
         }
     }
 

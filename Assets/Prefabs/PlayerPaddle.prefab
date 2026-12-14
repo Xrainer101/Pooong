@@ -220,6 +220,8 @@ MonoBehaviour:
   laserPrefab: {fileID: 7721239107977939515, guid: fc9ea700ef96bd34d888fe4d67b0c3d3, type: 3}
   topLaserSpawn: {fileID: 7222840048481005028}
   bottomLaserSpawn: {fileID: 440058351087321877}
+  hyperBeamPrefab: {fileID: 409782066373403795, guid: 489f09789c1db8d45a4c592424cde236, type: 3}
+  chargeTime: 2
   upperBound: {fileID: 0}
   lowerBound: {fileID: 0}
 --- !u!114 &7103671244541463807
