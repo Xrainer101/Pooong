@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -103,5 +104,12 @@ public class GameManager : MonoBehaviour
         pauseMenu.SetActive(false);
         paused = false;
         Time.timeScale = 1f;
+    }
+
+    public void Quit()
+    {
+        paused = false;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("MenuScene");
     }
 }
