@@ -39,10 +39,9 @@ public class Ball : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Paddle"))
         {
+            Debug.Log("Paddle hit");
             rb.linearVelocityY += collision.rigidbody.linearVelocityY * 0.5f;
         }
-
-        
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -61,7 +60,17 @@ public class Ball : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Laser"))
         {
-            rb.linearVelocityX += collision.attachedRigidbody.linearVelocityX;
+            rb.linearVelocityX += -rb.linearVelocityX * 0.1f + collision.attachedRigidbody.linearVelocityX;
+            if (collision.gameObject.transform.position.y < transform.position.y)
+            {
+                Debug.Log("Laser hit below");
+                rb.linearVelocityY += 0.5f;
+            }
+            else if (collision.gameObject.transform.position.y > transform.position.y)
+            {
+                Debug.Log("Laser hit above");
+                rb.linearVelocityY -= 0.5f;
+            }
         }
     }
 }

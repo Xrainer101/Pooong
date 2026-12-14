@@ -9,7 +9,7 @@ public class PlayerMovement : MonoBehaviour
     public Rigidbody2D rb;
     public float moveSpeed = 5f;
     
-    public float fireRate = 0.25f;
+    public float fireRate = 0.1f;
     public float fireTime;
 
     float verticalMovement;
