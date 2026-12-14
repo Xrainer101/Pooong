@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -14,6 +15,10 @@ public class GameManager : MonoBehaviour
     public TMP_Text leftScoreText;
     public TMP_Text rightScoreText;
     public TMP_Text winText;
+
+    public GameObject pauseMenu;
+
+    private bool paused;
 
     private void Awake()
     {
@@ -77,5 +82,26 @@ public class GameManager : MonoBehaviour
 
         winTextObject.SetActive(true);
         Time.timeScale = 0f;
+    }
+
+    public void Pause(InputAction.CallbackContext context)
+    {
+        if (context.started && !paused)
+        {
+            pauseMenu.SetActive(true);
+            paused = true;
+            Time.timeScale = 0f;
+        }
+        else if (context.started && paused)
+        {
+            Resume();
+        }
+    }
+
+    public void Resume()
+    {
+        pauseMenu.SetActive(false);
+        paused = false;
+        Time.timeScale = 1f;
     }
 }
