@@ -4,7 +4,10 @@ using UnityEngine;
 public class Ball : MonoBehaviour
 {
     public Rigidbody2D rb;
+    [SerializeField] private BoxCollider2D collider;
     public float startingSpeed = 5f;
+
+    private bool colliding = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -20,6 +23,7 @@ public class Ball : MonoBehaviour
 
     IEnumerator ResetBall()
     {
+        colliding = false;
         transform.position = Vector3.zero;
         rb.linearVelocity = Vector3.zero;
 
@@ -33,6 +37,7 @@ public class Ball : MonoBehaviour
         float yVelocity = UnityEngine.Random.Range(-1, 1);
 
         rb.linearVelocity = new Vector2(xVelocity * startingSpeed, yVelocity * startingSpeed);
+        colliding = true;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -58,7 +63,7 @@ public class Ball : MonoBehaviour
             StartCoroutine(ResetBall());
         }
 
-        if (collision.gameObject.CompareTag("Laser"))
+        if (collision.gameObject.CompareTag("Laser") && colliding)
         {
             rb.linearVelocityX += -rb.linearVelocityX * 0.1f + collision.attachedRigidbody.linearVelocityX;
             if (collision.gameObject.transform.position.y < transform.position.y)
