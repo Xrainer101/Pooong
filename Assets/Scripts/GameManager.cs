@@ -45,6 +45,7 @@ public class GameManager : MonoBehaviour
 
     public void LeftHasScored()
     {
+        SoundEffectManager.Instance.Play(2);
         leftScore++;
         leftScoreText.text = leftScore.ToString();
         if(leftScore >= winScore && leftScore > rightScore + 1)
@@ -55,6 +56,7 @@ public class GameManager : MonoBehaviour
 
     public void RightHasScored()
     {
+        SoundEffectManager.Instance.Play(2);
         rightScore++;
         rightScoreText.text = rightScore.ToString();
         if (rightScore >= winScore && rightScore > leftScore + 1)

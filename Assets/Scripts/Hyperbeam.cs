@@ -49,6 +49,7 @@ public class Hyperbeam : MonoBehaviour
 
     public void Fire()
     {
+        SoundEffectManager.Instance.Play(5);
         firing = true;
         rb.linearVelocityX = laserDirection * 25f;
     }

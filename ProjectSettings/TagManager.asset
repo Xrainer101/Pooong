@@ -9,6 +9,7 @@ TagManager:
   - ScoreZoneRight
   - ScoreZoneLeft
   - Laser
+  - Wall
   layers:
   - Default
   - TransparentFX

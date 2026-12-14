@@ -84,6 +84,7 @@ public class PlayerMovement : MonoBehaviour
 
             Instantiate(laserPrefab, topLaserSpawn.position, Quaternion.identity);
             Instantiate(laserPrefab, bottomLaserSpawn.position, Quaternion.identity);
+            SoundEffectManager.Instance.Play(3);
         }
 
         if (context.performed)
@@ -94,6 +95,7 @@ public class PlayerMovement : MonoBehaviour
                 moveSpeed *= 0.5f;
                 currentBeam = Instantiate(hyperBeamPrefab, new Vector2(topLaserSpawn.position.x, transform.position.y), Quaternion.identity);
                 currentBeamScript = currentBeam.GetComponent<Hyperbeam>();
+                SoundEffectManager.Instance.Play(4);
             }
         }
 

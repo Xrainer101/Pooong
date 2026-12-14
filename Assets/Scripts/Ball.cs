@@ -45,7 +45,12 @@ public class Ball : MonoBehaviour
         if (collision.gameObject.CompareTag("Paddle"))
         {
             Debug.Log("Paddle hit");
+            SoundEffectManager.Instance.Play(0);
             rb.linearVelocityY += collision.rigidbody.linearVelocityY * 0.5f;
+        }
+        if (collision.gameObject.CompareTag("Wall"))
+        {
+            SoundEffectManager.Instance.Play(1);
         }
     }
 
@@ -65,6 +70,7 @@ public class Ball : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Laser") && colliding)
         {
+            SoundEffectManager.Instance.Play(6);
             rb.linearVelocityX += -rb.linearVelocityX * 0.1f + collision.attachedRigidbody.linearVelocityX;
             if (collision.gameObject.transform.position.y < transform.position.y)
             {
