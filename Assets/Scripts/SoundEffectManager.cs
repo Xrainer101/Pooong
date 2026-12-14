@@ -6,7 +6,7 @@ public class SoundEffectManager : MonoBehaviour
 {
     public static SoundEffectManager Instance;
 
-    private static AudioSource audioSource;
+    private static AudioSource[] audioSources;
 
     [SerializeField] private AudioClip[] soundArray;
     [SerializeField] private Slider sfxSlider;
@@ -16,7 +16,8 @@ public class SoundEffectManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            audioSource = GetComponent<AudioSource>();
+            audioSources = GetComponents<AudioSource>();
+
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -30,13 +31,21 @@ public class SoundEffectManager : MonoBehaviour
         if (soundIndex >= 0 && soundIndex < soundArray.Length)
         {
             AudioClip audioClip = soundArray[soundIndex];
-            audioSource.PlayOneShot(audioClip);
+            if (soundIndex == 7 && !audioSources[1].isPlaying)
+            {
+                audioSources[1].PlayOneShot(audioClip);
+            }
+            else
+            {
+                audioSources[0].PlayOneShot(audioClip);
+            }
         }
     }
 
     public static void SetVolume(float volume)
     {
-        audioSource.volume = volume;
+        audioSources[0].volume = volume;
+        audioSources[1].volume = volume;
     }
 
     public void OnValueChanged()

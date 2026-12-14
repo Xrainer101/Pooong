@@ -8,6 +8,8 @@ public class LaserMovement : MonoBehaviour
 
     public Rigidbody2D rb;
 
+    public GameObject laserHitParticles;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -31,11 +33,15 @@ public class LaserMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        SoundEffectManager.Instance.Play(7);
+        Instantiate(laserHitParticles, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        SoundEffectManager.Instance.Play(7);
+        Instantiate(laserHitParticles, transform.position, Quaternion.identity);
         Destroy(gameObject);
     }
 }

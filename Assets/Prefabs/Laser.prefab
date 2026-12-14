@@ -182,3 +182,4 @@ MonoBehaviour:
   laserSpeed: 5
   laserDirection: 1
   rb: {fileID: 2002030123098506940}
+  laserHitParticles: {fileID: 1244677444725367379, guid: abce75d892b5cdc4da69a552a0035903, type: 3}
