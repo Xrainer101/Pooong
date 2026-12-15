@@ -46,7 +46,7 @@ GameObject:
   - component: {fileID: 4506574240775939024}
   - component: {fileID: 7103671244541463807}
   m_Layer: 0
-  m_Name: PlayerPaddle
+  m_Name: LaserPaddle
   m_TagString: Paddle
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -213,6 +213,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 473204ddf0b8a2e478458cc32c54c1d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  paddleType: Laser
   rb: {fileID: 7887237503648651624}
   moveSpeed: 7.5
   fireRate: 0.1

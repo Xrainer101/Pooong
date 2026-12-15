@@ -7,11 +7,11 @@ public class Ball : MonoBehaviour
     [SerializeField] private BoxCollider2D collider;
     public float startingSpeed = 5f;
 
-    private bool colliding = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        collider = GetComponent<BoxCollider2D>();
         StartCoroutine(ResetBall());
     }
 
@@ -23,7 +23,7 @@ public class Ball : MonoBehaviour
 
     IEnumerator ResetBall()
     {
-        colliding = false;
+        collider.enabled = false;
         transform.position = Vector3.zero;
         rb.linearVelocity = Vector3.zero;
 
@@ -37,7 +37,7 @@ public class Ball : MonoBehaviour
         float yVelocity = UnityEngine.Random.Range(-1, 1);
 
         rb.linearVelocity = new Vector2(xVelocity * startingSpeed, yVelocity * startingSpeed);
-        colliding = true;
+        collider.enabled = true;
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -68,7 +68,7 @@ public class Ball : MonoBehaviour
             StartCoroutine(ResetBall());
         }
 
-        if (collision.gameObject.CompareTag("Laser") && colliding)
+        if (collision.gameObject.CompareTag("Laser"))
         {
             SoundEffectManager.Instance.Play(6);
             rb.linearVelocityX += -rb.linearVelocityX * 0.1f + collision.attachedRigidbody.linearVelocityX;

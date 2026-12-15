@@ -1,9 +1,13 @@
 using System.Collections;
+using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    public string paddleType = "Laser";
+
     public Rigidbody2D rb;
     public float moveSpeed = 5f;
     
@@ -23,22 +27,46 @@ public class PlayerMovement : MonoBehaviour
     Hyperbeam currentBeamScript;
     [SerializeField] private float chargeTime = 2f;
 
+    public GameObject bladePivot;
+    private BeybladeMovement pivotScript;
+    private int direction;
+    private float startingX;
+    private bool beyBlading;
+
     public Transform upperBound;
     public Transform lowerBound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        fireTime = fireRate;
-        if (transform.position.x <= 0)
-        {
-            topLaserSpawn.localPosition = new Vector2(laserOffset, topLaserSpawn.position.y);
-            bottomLaserSpawn.localPosition = new Vector2(laserOffset, bottomLaserSpawn.position.y);
-        }
-        else
-        {
-            topLaserSpawn.localPosition = new Vector2(-laserOffset, topLaserSpawn.position.y);
-            bottomLaserSpawn.localPosition = new Vector2(-laserOffset, bottomLaserSpawn.position.y);
+        switch (paddleType) {
+            case "Laser":
+                fireTime = fireRate;
+                if (transform.position.x <= 0)
+                {
+                    topLaserSpawn.localPosition = new Vector2(laserOffset, topLaserSpawn.position.y);
+                    bottomLaserSpawn.localPosition = new Vector2(laserOffset, bottomLaserSpawn.position.y);
+                }
+                else
+                {
+                    topLaserSpawn.localPosition = new Vector2(-laserOffset, topLaserSpawn.position.y);
+                    bottomLaserSpawn.localPosition = new Vector2(-laserOffset, bottomLaserSpawn.position.y);
+                }
+                break;
+
+            case "Beyblade":
+                startingX = transform.position.x;
+                pivotScript = bladePivot.GetComponent<BeybladeMovement>();
+                beyBlading = false;
+                if (transform.position.x <= 0)
+                {
+                    direction = 1;
+                }
+                else
+                {
+                    direction = -1;
+                }
+                break;
         }
     }
 
@@ -51,21 +79,27 @@ public class PlayerMovement : MonoBehaviour
         pos.y = Mathf.Clamp(pos.y, lowerBound.position.y + 0.5f, upperBound.position.y - 0.5f);
         transform.position = pos;
 
-
-        if(fireTime > 0)
+        switch(paddleType)
         {
-            fireTime -= Time.deltaTime;
-        }
+            case "Laser":
+                if (fireTime > 0)
+                {
+                    fireTime -= Time.deltaTime;
+                }
 
-        if (chargingLaser)
-        {
-            currentBeam.transform.position = new Vector2(currentBeam.transform.position.x, transform.position.y);
-            chargeTime -= Time.deltaTime;
-            if (chargeTime <= 0)
-            {
-                currentBeam.transform.localScale = new Vector2(0.75f, 0.75f);
-            }
+                if (chargingLaser)
+                {
+                    currentBeam.transform.position = new Vector2(currentBeam.transform.position.x, transform.position.y);
+                    chargeTime -= Time.deltaTime;
+                    if (chargeTime <= 0)
+                    {
+                        currentBeam.transform.localScale = new Vector2(0.75f, 0.75f);
+                    }
+                }
+                break;
+            case "Beyblade":
 
+                break;
         }
     }
 
@@ -76,44 +110,54 @@ public class PlayerMovement : MonoBehaviour
 
     public void Special(InputAction.CallbackContext context)
     {
-        if (context.started && fireTime <= 0)
-        {
-            fireTime = 0.5f;
-
-            Instantiate(laserPrefab, topLaserSpawn.position, Quaternion.identity);
-            Instantiate(laserPrefab, bottomLaserSpawn.position, Quaternion.identity);
-            SoundEffectManager.Instance.Play(3);
-        }
-
-        if (context.performed)
-        {
-            if (!chargingLaser)
-            {
-                chargingLaser = true;
-                moveSpeed *= 0.5f;
-                currentBeam = Instantiate(hyperBeamPrefab, new Vector2(topLaserSpawn.position.x, transform.position.y), Quaternion.identity);
-                currentBeamScript = currentBeam.GetComponent<Hyperbeam>();
-                SoundEffectManager.Instance.Play(4);
-            }
-        }
-
-        if (context.canceled)
-        {
-            if (chargingLaser)
-            {
-                if (chargeTime > 0)
+        switch (paddleType) {
+            case "Laser":
+                if (context.started && fireTime <= 0)
                 {
-                    Debug.Log("Cancel charge");
-                    Destroy(currentBeam);
-                } else
-                {
-                    Debug.Log("Firing");
-                    currentBeamScript.Fire();
+                    fireTime = 0.5f;
+
+                    Instantiate(laserPrefab, topLaserSpawn.position, Quaternion.identity);
+                    Instantiate(laserPrefab, bottomLaserSpawn.position, Quaternion.identity);
+                    SoundEffectManager.Instance.Play(3);
                 }
-                moveSpeed *= 2f;
-            }
-            chargingLaser = false;
-            chargeTime = 2f;
+
+                if (context.performed)
+                {
+                    if (!chargingLaser)
+                    {
+                        chargingLaser = true;
+                        moveSpeed *= 0.5f;
+                        currentBeam = Instantiate(hyperBeamPrefab, new Vector2(topLaserSpawn.position.x, transform.position.y), Quaternion.identity);
+                        currentBeamScript = currentBeam.GetComponent<Hyperbeam>();
+                        SoundEffectManager.Instance.Play(4);
+                    }
+                }
+
+                if (context.canceled)
+                {
+                    if (chargingLaser)
+                    {
+                        if (chargeTime > 0)
+                        {
+                            Debug.Log("Cancel charge");
+                            Destroy(currentBeam);
+                        } else
+                        {
+                            Debug.Log("Firing");
+                            currentBeamScript.Fire();
+                        }
+                        moveSpeed *= 2f;
+                    }
+                    chargingLaser = false;
+                    chargeTime = 2f;
+                }
+                break;
+            case "Beyblade":
+                if (!beyBlading)
+                {
+                    StartCoroutine(Beyblade());
+                }
+                break;
         }
     }
 
@@ -132,5 +176,60 @@ public class PlayerMovement : MonoBehaviour
         yield return new WaitForSeconds(0.35f);
 
         moveSpeed *= 2f;
+    }
+
+    IEnumerator Beyblade()
+    {
+        beyBlading = true;
+        pivotScript.spinSpeed *= 5f;
+        moveSpeed *= 0.5f;
+        rb.linearVelocityX = -0.5f * direction;
+        SoundEffectManager.Instance.Play(8);
+        yield return new WaitForSeconds(1f);
+        SoundEffectManager.Instance.Play(9);
+        rb.linearVelocityX = 15f * direction;
+        yield return new WaitForSeconds(1f);
+        rb.linearVelocityX = 10f * -direction;
+        yield return new WaitUntil(() => transform.position.x <= startingX);
+        rb.linearVelocityX = 0f;
+        moveSpeed *= 2f;
+        pivotScript.spinSpeed /= 5f;
+        beyBlading = false;
+        
+        
+        /*
+        // The attack
+        float targetX = startingX - (startingX * 0.9f * 2);
+        float distance = targetX - startingX;
+        Vector2 dir = new Vector3(direction, rb.linearVelocityY * Time.fixedDeltaTime);
+        rb.linearVelocityX = 15f * -direction;
+
+        float distanceTraveled = 0f;
+        while (distanceTraveled < distance)
+        {
+            Vector2 moveStep = dir * 15f * Time.fixedDeltaTime;
+            distanceTraveled += moveStep.magnitude;
+        }
+
+        Debug.Log("Retreating");
+        // The retreat
+        targetX = startingX;
+        distance = transform.position.x - startingX;
+        dir = new Vector3(-direction, rb.linearVelocityY * Time.fixedDeltaTime);
+        rb.linearVelocityX = -10f * -direction;
+
+        distanceTraveled = 0f;
+        while (distanceTraveled < distance)
+        {
+            Vector2 moveStep = dir * 10f * Time.fixedDeltaTime;
+            distanceTraveled += moveStep.magnitude;
+        }
+
+        // Snap to start
+        rb.position = new Vector2(targetX, transform.position.y);
+
+        moveSpeed *= 2f;
+        beyBlading = false;
+        */
     }
 }
