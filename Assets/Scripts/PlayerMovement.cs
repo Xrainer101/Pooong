@@ -187,11 +187,21 @@ public class PlayerMovement : MonoBehaviour
         SoundEffectManager.Instance.Play(8);
         yield return new WaitForSeconds(1f);
         SoundEffectManager.Instance.Play(9);
-        rb.linearVelocityX = 15f * direction;
-        yield return new WaitForSeconds(1f);
-        rb.linearVelocityX = 10f * -direction;
-        yield return new WaitUntil(() => transform.position.x <= startingX);
+        rb.linearVelocityX = 20f * direction;
+        if (direction == 1)
+        {
+            yield return new WaitUntil(() => transform.position.x >= -startingX - 1);
+            rb.linearVelocityX = 10f * -direction;
+            yield return new WaitUntil(() => transform.position.x <= startingX);
+        }
+        else
+        {
+            yield return new WaitUntil(() => transform.position.x <= -startingX + 1);
+            rb.linearVelocityX = 10f * -direction;
+            yield return new WaitUntil(() => transform.position.x >= startingX);
+        }
         rb.linearVelocityX = 0f;
+        transform.position = new Vector2(startingX, transform.position.y);
         moveSpeed *= 2f;
         pivotScript.spinSpeed /= 5f;
         beyBlading = false;

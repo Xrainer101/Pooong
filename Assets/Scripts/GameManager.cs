@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour
     public int rightScore = 0;
     public int winScore = 5;
 
-    public GameObject winTextObject;
+    public GameObject winPanel;
 
     public TMP_Text leftScoreText;
     public TMP_Text rightScoreText;
@@ -35,7 +35,7 @@ public class GameManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        winTextObject.SetActive(false);
+        winPanel.SetActive(false);
         Time.timeScale = 1f;
         leftScore = 0;
         rightScore = 0;
@@ -81,7 +81,7 @@ public class GameManager : MonoBehaviour
             winText.text = "Right side wins!";
         }
 
-        winTextObject.SetActive(true);
+        winPanel.SetActive(true);
         Time.timeScale = 0f;
     }
 
@@ -104,6 +104,13 @@ public class GameManager : MonoBehaviour
         pauseMenu.SetActive(false);
         paused = false;
         Time.timeScale = 1f;
+    }
+
+    public void Restart()
+    {
+        winPanel.SetActive(false);
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("PongScene");
     }
 
     public void Quit()
