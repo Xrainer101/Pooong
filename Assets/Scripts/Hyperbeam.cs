@@ -9,7 +9,7 @@ public class Hyperbeam : MonoBehaviour
     [SerializeField] private Transform tf;
     [SerializeField] private Rigidbody2D rb;
 
-    [SerializeField] private float beamLifeTime = 1.5f;
+    [SerializeField] private float beamLifeTime = 0.5f;
     
     private float rainbowCycle = 1f;
     private float hue = 0f;

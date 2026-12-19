@@ -1,22 +1,25 @@
 using System.Collections;
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    public string paddleType = "Laser";
+    public enum PaddleType {
+        Default,
+        Laser,
+        Beyblade
+    };
+    public PaddleType type;
 
     public Rigidbody2D rb;
-    public float moveSpeed = 5f;
+    public float moveSpeed = 7.5f;
     
     public float fireRate = 0.05f;
     public float fireTime;
 
     float verticalMovement;
 
-    float laserOffset = 2.5f;
+    float laserOffset = 1f;
     public GameObject laserPrefab;
     public Transform topLaserSpawn;
     public Transform bottomLaserSpawn;
@@ -39,8 +42,10 @@ public class PlayerMovement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        switch (paddleType) {
-            case "Laser":
+        startingX = transform.position.x;
+        direction = transform.position.x <= 0 ? 1 : -1;
+        switch (type) {
+            case PaddleType.Laser:
                 fireTime = fireRate;
                 if (transform.position.x <= 0)
                 {
@@ -54,18 +59,9 @@ public class PlayerMovement : MonoBehaviour
                 }
                 break;
 
-            case "Beyblade":
-                startingX = transform.position.x;
+            case PaddleType.Beyblade:
                 pivotScript = bladePivot.GetComponent<BeybladeMovement>();
                 beyBlading = false;
-                if (transform.position.x <= 0)
-                {
-                    direction = 1;
-                }
-                else
-                {
-                    direction = -1;
-                }
                 break;
         }
     }
@@ -79,9 +75,9 @@ public class PlayerMovement : MonoBehaviour
         pos.y = Mathf.Clamp(pos.y, lowerBound.position.y + 0.5f, upperBound.position.y - 0.5f);
         transform.position = pos;
 
-        switch(paddleType)
+        switch(type)
         {
-            case "Laser":
+            case PaddleType.Laser:
                 if (fireTime > 0)
                 {
                     fireTime -= Time.deltaTime;
@@ -97,7 +93,7 @@ public class PlayerMovement : MonoBehaviour
                     }
                 }
                 break;
-            case "Beyblade":
+            case PaddleType.Beyblade:
 
                 break;
         }
@@ -110,8 +106,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void Special(InputAction.CallbackContext context)
     {
-        switch (paddleType) {
-            case "Laser":
+        switch (type) {
+            case PaddleType.Laser:
                 if (context.started && fireTime <= 0)
                 {
                     fireTime = 0.5f;
@@ -144,6 +140,7 @@ public class PlayerMovement : MonoBehaviour
                         } else
                         {
                             Debug.Log("Firing");
+                            StartCoroutine(Backblast());
                             currentBeamScript.Fire();
                         }
                         moveSpeed *= 2f;
@@ -152,7 +149,7 @@ public class PlayerMovement : MonoBehaviour
                     chargeTime = 2f;
                 }
                 break;
-            case "Beyblade":
+            case PaddleType.Beyblade:
                 if (!beyBlading)
                 {
                     StartCoroutine(Beyblade());
@@ -175,6 +172,21 @@ public class PlayerMovement : MonoBehaviour
 
         yield return new WaitForSeconds(0.35f);
 
+        moveSpeed *= 2f;
+    }
+
+    IEnumerator Backblast()
+    {
+        Debug.Log("Backblast");
+        moveSpeed *= 0.5f;
+        rb.linearVelocityX = -0.25f * direction;
+        yield return new WaitForSeconds(0.25f);
+        rb.linearVelocityX = 0f;
+        yield return new WaitForSeconds(0.25f);
+        rb.linearVelocityX = 0.25f * direction;
+        yield return new WaitForSeconds(0.25f);
+        rb.linearVelocityX = 0f;
+        transform.position = new Vector2(startingX, transform.position.y);
         moveSpeed *= 2f;
     }
 
