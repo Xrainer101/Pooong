@@ -65,7 +65,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1846105358894563508
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -122,6 +122,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &6484346823118562324
 GameObject:
   m_ObjectHideFlags: 0
@@ -187,7 +188,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4957555194865296355
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -244,6 +245,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1001 &2072728805060379349
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -265,6 +267,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8120751797083231417}
     - target: {fileID: 3051942340398347169, guid: 17e82831d051d514c99ee90623bcf4c0, type: 3}
+      propertyPath: topLaserBarrel
+      value: 
+      objectReference: {fileID: 6192039894976854800}
+    - target: {fileID: 3051942340398347169, guid: 17e82831d051d514c99ee90623bcf4c0, type: 3}
       propertyPath: hyperBeamPrefab
       value: 
       objectReference: {fileID: 409782066373403795, guid: 489f09789c1db8d45a4c592424cde236, type: 3}
@@ -272,6 +278,10 @@ PrefabInstance:
       propertyPath: bottomLaserSpawn
       value: 
       objectReference: {fileID: 7284660144212256968}
+    - target: {fileID: 3051942340398347169, guid: 17e82831d051d514c99ee90623bcf4c0, type: 3}
+      propertyPath: bottomLaserBarrel
+      value: 
+      objectReference: {fileID: 2235212754443166608}
     - target: {fileID: 4761010994141827429, guid: 17e82831d051d514c99ee90623bcf4c0, type: 3}
       propertyPath: m_LocalPosition.x
       value: -7.5
@@ -314,7 +324,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7024260298846794925, guid: 17e82831d051d514c99ee90623bcf4c0, type: 3}
       propertyPath: m_Name
-      value: DefaultPaddle (1) Variant
+      value: LaserPaddle
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

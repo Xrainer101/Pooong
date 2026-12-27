@@ -20,9 +20,12 @@ public class PlayerMovement : MonoBehaviour
     float verticalMovement;
 
     float laserOffset = 1f;
+    float barrelOffset = 0.45f;
     public GameObject laserPrefab;
     public Transform topLaserSpawn;
     public Transform bottomLaserSpawn;
+    public Transform topLaserBarrel;
+    public Transform bottomLaserBarrel;
 
     bool chargingLaser;
     public GameObject hyperBeamPrefab;
@@ -36,8 +39,8 @@ public class PlayerMovement : MonoBehaviour
     private float startingX;
     private bool beyBlading;
 
-    public Transform upperBound;
-    public Transform lowerBound;
+    Transform upperBound;
+    Transform lowerBound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -47,16 +50,17 @@ public class PlayerMovement : MonoBehaviour
         switch (type) {
             case PaddleType.Laser:
                 fireTime = fireRate;
-                if (transform.position.x <= 0)
+                if (transform.position.x > 0)
                 {
-                    topLaserSpawn.localPosition = new Vector2(laserOffset, topLaserSpawn.position.y);
-                    bottomLaserSpawn.localPosition = new Vector2(laserOffset, bottomLaserSpawn.position.y);
+                    laserOffset *= -1;
+                    barrelOffset *= -1;
                 }
-                else
-                {
-                    topLaserSpawn.localPosition = new Vector2(-laserOffset, topLaserSpawn.position.y);
-                    bottomLaserSpawn.localPosition = new Vector2(-laserOffset, bottomLaserSpawn.position.y);
-                }
+
+                topLaserSpawn.localPosition = new Vector2(laserOffset, topLaserSpawn.position.y);
+                topLaserBarrel.localPosition = new Vector2(barrelOffset, topLaserBarrel.position.y);
+                bottomLaserSpawn.localPosition = new Vector2(laserOffset, bottomLaserSpawn.position.y);
+                bottomLaserBarrel.localPosition = new Vector2(barrelOffset, bottomLaserBarrel.position.y);
+
                 break;
 
             case PaddleType.Beyblade:
@@ -64,6 +68,12 @@ public class PlayerMovement : MonoBehaviour
                 beyBlading = false;
                 break;
         }
+    }
+
+    public void SetBounds(Transform upBound, Transform lowBound)
+    {
+        upperBound = upBound;
+        lowerBound = lowBound;
     }
 
     // Update is called once per frame

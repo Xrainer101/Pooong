@@ -21,6 +21,10 @@ public class GameManager : MonoBehaviour
 
     private bool paused;
 
+    public GameObject[] paddlePrefabs;
+    public Transform upperBound;
+    public Transform lowerBound;
+
     private void Awake()
     {
         if(Instance == null)
@@ -36,6 +40,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         winPanel.SetActive(false);
+        PlacePaddles();
         Time.timeScale = 1f;
         leftScore = 0;
         rightScore = 0;
@@ -118,5 +123,15 @@ public class GameManager : MonoBehaviour
         paused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene("MenuScene");
+    }
+
+    public void PlacePaddles()
+    {
+        GameObject paddle1 = Instantiate(paddlePrefabs[PaddleNumBus.Instance.paddle1Num], new Vector3(-7.5f, 0, 0), Quaternion.identity);
+        paddle1.GetComponent<PlayerMovement>().SetBounds(upperBound, lowerBound);
+
+        GameObject paddle2 = Instantiate(paddlePrefabs[PaddleNumBus.Instance.paddle2Num], new Vector3(7.5f, 0, 0), Quaternion.identity);
+        paddle2.GetComponent<PlayerMovement>().SetBounds(upperBound, lowerBound);
+        paddle2.GetComponent<PlayerInput>().SwitchCurrentActionMap("Player2Controls");
     }
 }
