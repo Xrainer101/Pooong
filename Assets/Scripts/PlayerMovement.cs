@@ -213,13 +213,13 @@ public class PlayerMovement : MonoBehaviour
         if (direction == 1)
         {
             yield return new WaitUntil(() => transform.position.x >= -startingX - 1);
-            rb.linearVelocityX = 10f * -direction;
+            rb.linearVelocityX = 15f * -direction;
             yield return new WaitUntil(() => transform.position.x <= startingX);
         }
         else
         {
             yield return new WaitUntil(() => transform.position.x <= -startingX + 1);
-            rb.linearVelocityX = 10f * -direction;
+            rb.linearVelocityX = 15f * -direction;
             yield return new WaitUntil(() => transform.position.x >= startingX);
         }
         rb.linearVelocityX = 0f;
